@@ -897,6 +897,16 @@ window.GALLERY_ALBUMS = [
                 "people": "Alexandra Tsybizova, Renana"
             },
             {
+                "file": "photo_gallery/web/with_our_friends/barak_renana_ai_week_tlv_1126.jpg",
+                "thumb": "photo_gallery/thumbs/with_our_friends/barak_renana_ai_week_tlv_1126.jpg",
+                "w": 747,
+                "h": 560,
+                "event": "AI Week 2026",
+                "date": "November 2026",
+                "place": "Tel Aviv University",
+                "people": "Barak Hirshberg, Renana"
+            },
+            {
                 "file": "photo_gallery/web/with_our_friends/pxl_20250910_063029882.mp.jpg",
                 "thumb": "photo_gallery/thumbs/with_our_friends/pxl_20250910_063029882.mp.jpg",
                 "w": 747,
