@@ -81,6 +81,15 @@
     </style>
     <link rel="stylesheet" href="assets/css/a11y.css?v=1">
     <script src="assets/js/a11y.js?v=1"></script>
+    <style>
+        details.bcw-more { margin: 0 0 12px 0; border: 1px solid #ddd; border-radius: 4px; padding: 8px 14px; }
+        details.bcw-more > summary { cursor: pointer; font-weight: bold; }
+        details.bcw-more > summary { list-style: none; }
+        details.bcw-more > summary::-webkit-details-marker { display: none; }
+        details.bcw-more > summary::before { content: "\25B8"; display: inline-block; width: 1.2em; color: #a0509b; }
+        details.bcw-more[open] > summary::before { content: "\25BE"; }
+        details.bcw-more[open] > summary { margin-bottom: 8px; }
+    </style>
 </head>
 
 <body>
@@ -202,6 +211,26 @@
                                 <li>Modifiable building block library</li>
                                 <li>Automatic generation of <code>.arm</code> files for Aroma input</li>
                             </ul>
+
+                            <details class="bcw-more">
+                                <summary>How to install and run Predi-XY</summary>
+                                <p style="text-align:justify;">Predi-XY runs on your own computer, from a terminal (Command Prompt or PowerShell on Windows, Terminal on Mac/Linux). You need Python 3.7 or newer.</p>
+                                <ol style="padding-left:2em; text-align:justify;">
+                                    <li>Install it:<br /><code>pip install predixy</code></li>
+                                    <li>Run it on your molecule:<br /><code>predixy molecule.xyz</code></li>
+                                    <li>The results are written next to the input file: <code>molecule.log</code> with the building blocks found and the predicted NICS-XY-Scan as a table, and <code>molecule.png</code> with the plot of the scan. Nothing is printed on the screen while it runs.</li>
+                                </ol>
+                                <p style="text-align:justify;">Useful options: <code>-p</code> shows the plot in a window, <code>-a</code> also writes an <code>.arm</code> input file for Aroma, and <code>-b NAME</code> gives the output files another name. <code>predixy --help</code> lists all options and shows where the configuration file is (plot format, axis limits, default behaviour).</p>
+                            </details>
+                            <details class="bcw-more">
+                                <summary>What the input file should look like</summary>
+                                <p style="text-align:justify;">Predi-XY only needs the geometry of the molecule, in &Aring;ngstr&ouml;m, as either</p>
+                                <ul style="padding-left:2em; text-align:justify;">
+                                    <li>an <b>XYZ file</b> (<code>.xyz</code>): number of atoms on the first line, a title on the second, then one atom per line: <code>C&nbsp;&nbsp;x&nbsp;&nbsp;y&nbsp;&nbsp;z</code>; or</li>
+                                    <li>a <b>Gaussian input file</b> with the extension <code>.in</code> (Cartesian coordinates, not a Z-matrix).</li>
+                                </ul>
+                                <p style="text-align:justify;">Include all atoms, hydrogens too. The molecule does not have to lie in the xy plane; Predi-XY rotates it. It must be an unbranched <i>cata</i>-condensed system made only of the building blocks shown above (at least two rings); if a ring is not in the library, Predi-XY stops with an &ldquo;Undefined knots found&rdquo; message.</p>
+                            </details>
 
                             <p style="text-align:justify;"><b>If you use Predi-XY, please cite the following:</b></p>
                             <ol style="padding-left:2em; text-align:justify;">
