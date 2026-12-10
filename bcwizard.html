@@ -182,8 +182,14 @@
 
                             <p style="text-align:justify;">BC-Wizard is a homemade utility written in Python 3 for calculating and visualizing <b>bond currents</b> from NICS values. It describes the magnetically induced current of a polycyclic system as a sum of ring currents, one per ring, and connects them to NICS with the Biot&ndash;Savart law. In this way, a handful of NICS values gives a picture of the currents in the molecule, without a current-density calculation.</p>
 
-                            <p style="text-align:center;"><img loading="lazy" decoding="async" alt="Bond currents of phenanthrene calculated by BC-Wizard from NICS(1.7)zz values: diatropic currents of 1.11 in the outer rings and 1.01 in the middle ring, in units of the benzene ring current" class="centerImage" src="assets/images/bcwizard-phenanthrene.png" style="max-width:640px; width:90%; height:auto;" /></p>
-                            <p style="text-align:center;"><small>Bond currents of phenanthrene from its NICS(1.7)<sub>zz</sub> values. The numbers are the ring weights, in units of the benzene ring current (11.5 nA/T).</small></p>
+                            <p style="text-align:justify;">Bond currents are most useful exactly where NICS values alone are hard to read. Three of the examples from the BC-Wizard paper:</p>
+                            <p style="text-align:center;"><img loading="lazy" decoding="async" alt="BC-Wizard bond currents of biphenylene, pyrene and coronene, with the NICS value of each ring written in its centre. Biphenylene: weak clockwise currents in the six-membered rings and a strong anticlockwise current in the four-membered ring. Pyrene: a strong current around the two outer rings that splits at the middle rings, with no current along the central bond. Coronene: a strong clockwise current around the rim and a weak anticlockwise current around the central ring." class="centerImage" src="assets/images/bcwizard-examples.png" style="max-width:900px; width:100%; height:auto;" /></p>
+                            <ul style="padding-left:2em; text-align:justify;">
+                                <li><b>Biphenylene:</b> the four-membered ring carries a strong paratropic (antiaromatic) current, opposite in direction to the weak diatropic currents of the benzene rings.</li>
+                                <li><b>Pyrene:</b> the negative NICS of the two middle rings (&minus;19 ppm) suggests ring currents there, but none circles them: the current splits (bifurcates) where they join the outer rings, and no current flows along the central bond.</li>
+                                <li><b>Coronene:</b> every ring has negative NICS, yet the currents show a strong diatropic current around the rim and a weak counter-rotating (paratropic) current around the central ring.</li>
+                            </ul>
+                            <p style="text-align:center;"><small>Arrow width and colour: bond-current strength relative to benzene (11.5 nA/T). Clockwise = diatropic, anticlockwise = paratropic. Numbers in the rings: NICS<sub>zz</sub> in ppm (1.25 &Aring; above the ring; biphenylene 1 &Aring;).</small></p>
 
                             <p style="text-align:justify;"><b>Main features of BC-Wizard:</b></p>
                             <ul style="padding-left:2em; text-align:justify;">
