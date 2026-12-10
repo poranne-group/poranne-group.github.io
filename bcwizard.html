@@ -81,6 +81,15 @@
     </style>
     <link rel="stylesheet" href="assets/css/a11y.css?v=1">
     <script src="assets/js/a11y.js?v=1"></script>
+    <style>
+        details.bcw-more { margin: 0 0 12px 0; border: 1px solid #ddd; border-radius: 4px; padding: 8px 14px; }
+        details.bcw-more > summary { cursor: pointer; font-weight: bold; }
+        details.bcw-more > summary { list-style: none; }
+        details.bcw-more > summary::-webkit-details-marker { display: none; }
+        details.bcw-more > summary::before { content: "\25B8"; display: inline-block; width: 1.2em; color: #a0509b; }
+        details.bcw-more[open] > summary::before { content: "\25BE"; }
+        details.bcw-more[open] > summary { margin-bottom: 8px; }
+    </style>
 </head>
 
 <body>
@@ -201,6 +210,27 @@
                                 <li>Bond-current pictures with matplotlib, and scripts for VMD</li>
                                 <li>An interactive menu, a command line for scripts and batches, and a local web GUI (<code>bcwizard gui</code>)</li>
                             </ul>
+
+                            <details class="bcw-more">
+                                <summary>How to install and run BC-Wizard</summary>
+                                <p style="text-align:justify;">BC-Wizard runs on your own computer; it is not an online service. You need Python 3.9 or newer.</p>
+                                <ol style="padding-left:2em; text-align:justify;">
+                                    <li>Install it, with the web interface, by typing this in a terminal (Command Prompt or PowerShell on Windows, Terminal on Mac/Linux):<br /><code>pip install "bcwizard[gui]"</code></li>
+                                    <li>Start the web interface:<br /><code>bcwizard gui</code><br />It opens in your browser at <code>http://127.0.0.1:5050</code>. This page is served by your own computer, so your files are not uploaded anywhere. Press Ctrl+C in the terminal to stop it.</li>
+                                    <li>Choose your Gaussian or ORCA NICS output (or an XYZ file with a list of NICS values) and press <b>Load</b>, enter the NICS value of benzene calculated in the same way (same method, basis set and probe height), and press <b>Calculate</b>. The page shows the bond-current picture and the ring weights and bond currents, and lets you download all the results as a zip file.</li>
+                                </ol>
+                                <p style="text-align:justify;">If you prefer not to use the browser, <code>bcwizard</code> opens the interactive menu of the original program, and <code>bcwizard -h</code> lists the command-line options for scripts and batches. More details are in the README on GitLab.</p>
+                            </details>
+                            <details class="bcw-more">
+                                <summary>What the input files should look like</summary>
+                                <p style="text-align:justify;">BC-Wizard needs the structure of a (nearly) planar polycyclic molecule and a NICS value above the centre of each ring. It reads:</p>
+                                <ul style="padding-left:2em; text-align:justify;">
+                                    <li>a <b>Gaussian</b> output (<code>.log</code>) of an NMR calculation (e.g. <code>NMR=GIAO</code>) with one ghost atom (<code>Bq</code>) above the centre of each ring, all at the same height (for example 1.25 &Aring;);</li>
+                                    <li>an <b>ORCA</b> NMR output with ghost atoms placed in the same way;</li>
+                                    <li>or an <b>XYZ file</b> of the molecule together with a text file that has one probe per line: <code>NICS&nbsp;&nbsp;x&nbsp;&nbsp;y&nbsp;&nbsp;z</code> (NICS in ppm, coordinates in &Aring;).</li>
+                                </ul>
+                                <p style="text-align:justify;">Each NICS value is assigned to the nearest ring centre; molecules that are not in the xy plane are rotated into it. If the output contains probes at several heights (a NICS-Z scan), choose the height to use in the GUI. The benzene reference must be computed in exactly the same way (method, basis set, height, NICS component). The easiest way to get a correct input is to let BC-Wizard write it: the <b>NICS inputs</b> tab of the GUI (or <code>bcwizard inputs molecule.xyz --height 1.25 --target gaussian</code>) turns an XYZ file into a Gaussian or ORCA input with the ghost atoms already in place; check the method line before running it.</p>
+                            </details>
 
                             <p style="text-align:justify;"><b>If you use BC-Wizard, please cite the following:</b></p>
                             <ol style="padding-left:2em; text-align:justify;">
